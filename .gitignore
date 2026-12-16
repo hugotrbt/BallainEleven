@@ -136,3 +136,13 @@ crashlytics-build.properties
 
 # Auto-generated cache in Assets folder
 /[Aa]ssets/[Ss]ceneDependencyCache*
+
+/[Aa]ssets/_Reference/
+/[Aa]ssets/_Reference.meta
+
+# Unity Version Control (not used, we use Git)
+.plastic/
+ignore.conf
+
+# macOS
+.DS_Store
