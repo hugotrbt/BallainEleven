@@ -20,8 +20,8 @@
 | 5 | DS-style dialogue box (name tab, typewriter effect, E to skip / next / close) + recruitment message | ✅ Done |
 | 6 | Team counter on screen ("0 / 4": 3 NPCs + Axel Blaze) | ✅ Done |
 | 7 | DS-style team menu (Tab key): 4 player cards, team level, player count, team title | ✅ Done |
-| 7b | Axel Blaze, the 4th member: hidden until the 3 other players are recruited, then appears and can be recruited | ⏳ Next |
-| 8 | Quit button always accessible (`Application.Quit()`) | ⏳ |
+| 7b | Axel Blaze, the 4th member: hidden until the 3 other players are recruited, then appears (falls from the sky) and can be recruited | ✅ Done |
+| 8 | Quit button always accessible (`Application.Quit()`) | ✅ Done |
 
 🎯 **Milestone:** after step 8, make a Windows build and have it tested on a Windows PC. This is the version that can be handed in.
 
@@ -47,14 +47,19 @@ Technical notes:
 
 ---
 
-## 🥉 Other bonuses (if time allows)
+## 🥉 Other bonuses (ideas, in suggested order)
 
-- [ ] Recruitment quiz: an NPC asks a football question and joins only if the answer is right (reuse the Lab 3 QuizManager)
-- [ ] Walking animations for the player and NPCs (Mixamo)
+- [ ] **Windows build of the minimum version, tested on a Windows PC** (do this first, before any bonus)
+- [ ] **README**: game description, controls, screenshots, credits
+- [ ] **Axel's entrance, polished:** particle effect when he lands + a camera that moves smoothly to the center of the pitch during the message "Someone has just appeared on the pitch...", then goes back to the player camera (second Cinemachine camera with a higher priority, blended automatically)
+- [ ] **Axel's challenge with a ball** (see main bonus above). Since Mark is a goalkeeper, the "save 3 shots" version is also possible: Axel shoots the ball toward the goal and Mark must block it
+- [ ] **School building styling:** lightning emblem, entrance, windows, more details
+- [ ] **Characters styling:** free asset characters (e.g. Mixamo or Quaternius) or handmade low-poly characters built from primitives
+- [ ] **More map dressing**
+- [ ] Recruitment quiz (reuse the Lab 3 QuizManager)
 - [ ] End screen when the team is complete
 - [ ] Music and sound effects
 - [ ] Title menu (Play / Quit)
-- [ ] School name sign above the gate
 
 ---
 

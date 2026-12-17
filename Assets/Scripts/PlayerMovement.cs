@@ -21,6 +21,7 @@ public class PlayerMovement : MonoBehaviour
     {
         if (DialogueManager.Instance != null && DialogueManager.Instance.IsOpen) return;
         if (TeamManager.Instance != null && TeamManager.Instance.IsMenuOpen) return;
+        if (TeamManager.Instance != null && TeamManager.Instance.IsCutscenePlaying) return;
         Vector2 input = moveAction.ReadValue<Vector2>();
 
         // directions de la caméra, aplaties sur le sol
