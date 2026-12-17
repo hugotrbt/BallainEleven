@@ -295,6 +295,9 @@ MonoBehaviour:
   - {fileID: 1720199456}
   - {fileID: 632466592}
   playersCount: {fileID: 1475823960}
+  axel: {fileID: 1223285500}
+  dropHeight: 10
+  dropDuration: 1
 --- !u!114 &49947184
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3591,6 +3594,109 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &1223285499
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1866297399}
+    m_Modifications:
+    - target: {fileID: 3012399110781928404, guid: 321c4fb31f05548049a2ed94382688fc, type: 3}
+      propertyPath: m_Name
+      value: Axel
+      objectReference: {fileID: 0}
+    - target: {fileID: 3012399110781928404, guid: 321c4fb31f05548049a2ed94382688fc, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5951560286415619815, guid: 321c4fb31f05548049a2ed94382688fc, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -3.241252
+      objectReference: {fileID: 0}
+    - target: {fileID: 5951560286415619815, guid: 321c4fb31f05548049a2ed94382688fc, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5951560286415619815, guid: 321c4fb31f05548049a2ed94382688fc, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -10.955175
+      objectReference: {fileID: 0}
+    - target: {fileID: 5951560286415619815, guid: 321c4fb31f05548049a2ed94382688fc, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5951560286415619815, guid: 321c4fb31f05548049a2ed94382688fc, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5951560286415619815, guid: 321c4fb31f05548049a2ed94382688fc, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5951560286415619815, guid: 321c4fb31f05548049a2ed94382688fc, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5951560286415619815, guid: 321c4fb31f05548049a2ed94382688fc, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5951560286415619815, guid: 321c4fb31f05548049a2ed94382688fc, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5951560286415619815, guid: 321c4fb31f05548049a2ed94382688fc, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8643643391253955833, guid: 321c4fb31f05548049a2ed94382688fc, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: a268e8ea6a16f43f3ab7bda34c1ba8c0, type: 2}
+    - target: {fileID: 9142137241619889256, guid: 321c4fb31f05548049a2ed94382688fc, type: 3}
+      propertyPath: npcName
+      value: Axel Blaze
+      objectReference: {fileID: 0}
+    - target: {fileID: 9142137241619889256, guid: 321c4fb31f05548049a2ed94382688fc, type: 3}
+      propertyPath: talkPrompt
+      value: 
+      objectReference: {fileID: 292650203}
+    - target: {fileID: 9142137241619889256, guid: 321c4fb31f05548049a2ed94382688fc, type: 3}
+      propertyPath: lines.Array.size
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 9142137241619889256, guid: 321c4fb31f05548049a2ed94382688fc, type: 3}
+      propertyPath: 'lines.Array.data[0]'
+      value: 'So you''re the captain everyone''s talking about. '
+      objectReference: {fileID: 0}
+    - target: {fileID: 9142137241619889256, guid: 321c4fb31f05548049a2ed94382688fc, type: 3}
+      propertyPath: 'lines.Array.data[1]'
+      value: 'I heard you''ve already recruited 3 players, that''s good. '
+      objectReference: {fileID: 0}
+    - target: {fileID: 9142137241619889256, guid: 321c4fb31f05548049a2ed94382688fc, type: 3}
+      propertyPath: 'lines.Array.data[2]'
+      value: But I can't play football anymore.
+      objectReference: {fileID: 0}
+    - target: {fileID: 9142137241619889256, guid: 321c4fb31f05548049a2ed94382688fc, type: 3}
+      propertyPath: 'lines.Array.data[3]'
+      value: My sister would be pride of me if I help you on this game but only this one.
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 321c4fb31f05548049a2ed94382688fc, type: 3}
+--- !u!1 &1223285500 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3012399110781928404, guid: 321c4fb31f05548049a2ed94382688fc, type: 3}
+  m_PrefabInstance: {fileID: 1223285499}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &1223285506 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5951560286415619815, guid: 321c4fb31f05548049a2ed94382688fc, type: 3}
+  m_PrefabInstance: {fileID: 1223285499}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1260209466
 GameObject:
   m_ObjectHideFlags: 0
@@ -5437,6 +5543,7 @@ Transform:
   - {fileID: 288825131}
   - {fileID: 729158485}
   - {fileID: 1393155927}
+  - {fileID: 1223285506}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1888504431

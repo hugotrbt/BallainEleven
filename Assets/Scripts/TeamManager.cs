@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using TMPro;
+using System.Collections;
 
 public class TeamManager : MonoBehaviour
 {
@@ -12,6 +13,9 @@ public class TeamManager : MonoBehaviour
     [SerializeField] private GameObject teamMenu;      // le panneau du menu équipe
     [SerializeField] private TMP_Text[] cardNames;     // les 4 NameText des cartes
     [SerializeField] private TMP_Text playersCount;
+    [SerializeField] private GameObject axel;
+    [SerializeField] private float dropHeight = 10f;
+    [SerializeField] private float dropDuration = 1f;
 
     public bool IsMenuOpen { get; private set; }
 
@@ -45,6 +49,10 @@ public class TeamManager : MonoBehaviour
     {
         members.Add(memberName);
         UpdateCounter();
+        if (members.Count == teamSize - 1)
+        {
+            StartCoroutine(AxelEntrance());
+        }
     }
 
     void UpdateCounter()
@@ -66,5 +74,30 @@ public class TeamManager : MonoBehaviour
             }
         }
         playersCount.text = members.Count.ToString();
+    }
+
+    IEnumerator AxelEntrance()
+    {
+        // attendre que le message « has joined the team! » soit fermé
+        yield return new WaitUntil(() => !DialogueManager.Instance.IsOpen);
+
+        Vector3 groundPos = axel.transform.position;
+        Vector3 startPos = groundPos + Vector3.up * dropHeight;
+
+        axel.transform.position = startPos;
+        axel.SetActive(true);
+
+        // chute du ciel
+        float t = 0f;
+        while (t < 1f)
+        {
+            t += Time.deltaTime / dropDuration;
+            axel.transform.position = Vector3.Lerp(startPos, groundPos, t);
+            yield return null;   // attendre l'image suivante
+        }
+        axel.transform.position = groundPos;
+
+        DialogueManager.Instance.StartDialogue("",
+            new string[] { "Someone has just appeared on the pitch..." }, null);
     }
 }

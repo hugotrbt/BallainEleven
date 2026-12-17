@@ -59,4 +59,4 @@ Bugs and problems met during development: what I saw, what I tested (including w
 - **Second finding:** the scene still had `Team Size = 5` in the Inspector even though the script default is 4. A value set in the Inspector overrides the default value written in the script.
 - **Fix:** restored the missing field, property and `Update()` function, wired `TeamMenu` in the Inspector, and set Team Size to 4 in the Inspector.
 - **Lesson:** "nothing happens and no error" often means the code that should react is simply not there. Also, after changing a default value in a script, check the Inspector: the old value is kept.
-- **Status:** 🔧 to fix
+- **Status:** ✅ fixed

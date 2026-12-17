@@ -19,8 +19,8 @@
 | 4 | Recruitable characters (NPCs) + "Press E to talk" when the player is close | ✅ Done |
 | 5 | DS-style dialogue box (name tab, typewriter effect, E to skip / next / close) + recruitment message | ✅ Done |
 | 6 | Team counter on screen ("0 / 4": 3 NPCs + Axel Blaze) | ✅ Done |
-| 7 | DS-style team menu (Tab key): 4 player cards, team level, player count, team title | ⏳ In progress |
-| 7b | Axel Blaze, the 4th member: hidden until the 3 other players are recruited, then appears and can be recruited | ⏳ |
+| 7 | DS-style team menu (Tab key): 4 player cards, team level, player count, team title | ✅ Done |
+| 7b | Axel Blaze, the 4th member: hidden until the 3 other players are recruited, then appears and can be recruited | ⏳ Next |
 | 8 | Quit button always accessible (`Application.Quit()`) | ⏳ |
 
 🎯 **Milestone:** after step 8, make a Windows build and have it tested on a Windows PC. This is the version that can be handed in.
