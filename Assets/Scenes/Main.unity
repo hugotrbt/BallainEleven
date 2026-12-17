@@ -176,7 +176,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Equipe : 0/5 '
+  m_text: 'Equipe : 0/4 '
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -256,6 +256,69 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 42630639}
   m_CullTransparentMesh: 1
+--- !u!1 &49947182
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 49947185}
+  - component: {fileID: 49947184}
+  - component: {fileID: 49947183}
+  m_Layer: 0
+  m_Name: GameManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &49947183
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 49947182}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1d38a2e35a72b4a5eb1b6890a3d44315, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TeamManager
+  counterText: {fileID: 42630641}
+  teamSize: 5
+--- !u!114 &49947184
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 49947182}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 833c9cdeb6c3c407aad443f792fd1f7f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueManager
+  dialoguePanel: {fileID: 491743822}
+  nameText: {fileID: 359630354}
+  dialogueText: {fileID: 837469634}
+  lettersPerSecond: 40
+--- !u!4 &49947185
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 49947182}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &130143340
 GameObject:
   m_ObjectHideFlags: 0
@@ -1182,7 +1245,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &491743823
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1791,6 +1854,22 @@ PrefabInstance:
       propertyPath: talkPrompt
       value: 
       objectReference: {fileID: 292650203}
+    - target: {fileID: 9142137241619889256, guid: 321c4fb31f05548049a2ed94382688fc, type: 3}
+      propertyPath: lines.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 9142137241619889256, guid: 321c4fb31f05548049a2ed94382688fc, type: 3}
+      propertyPath: 'lines.Array.data[0]'
+      value: Oh, hey, Mark. I was just out for a run.
+      objectReference: {fileID: 0}
+    - target: {fileID: 9142137241619889256, guid: 321c4fb31f05548049a2ed94382688fc, type: 3}
+      propertyPath: 'lines.Array.data[1]'
+      value: I don't know if I should quit the athletic club for you... You are not yet complete.
+      objectReference: {fileID: 0}
+    - target: {fileID: 9142137241619889256, guid: 321c4fb31f05548049a2ed94382688fc, type: 3}
+      propertyPath: 'lines.Array.data[2]'
+      value: Ok for this time but it's just to help your team at the beginning and because you are my friend.
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -3244,6 +3323,22 @@ PrefabInstance:
       propertyPath: talkPrompt
       value: 
       objectReference: {fileID: 292650203}
+    - target: {fileID: 9142137241619889256, guid: 321c4fb31f05548049a2ed94382688fc, type: 3}
+      propertyPath: lines.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 9142137241619889256, guid: 321c4fb31f05548049a2ed94382688fc, type: 3}
+      propertyPath: 'lines.Array.data[0]'
+      value: Mark! About time you showed up. I've been working on my Dragon Crash all morning!
+      objectReference: {fileID: 0}
+    - target: {fileID: 9142137241619889256, guid: 321c4fb31f05548049a2ed94382688fc, type: 3}
+      propertyPath: 'lines.Array.data[1]'
+      value: I'm not the same player I was before. My shot's stronger now.
+      objectReference: {fileID: 0}
+    - target: {fileID: 9142137241619889256, guid: 321c4fb31f05548049a2ed94382688fc, type: 3}
+      propertyPath: 'lines.Array.data[2]'
+      value: I'm the only striker that you need and I'm going to prove it!
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -4991,6 +5086,30 @@ PrefabInstance:
       propertyPath: talkPrompt
       value: 
       objectReference: {fileID: 292650203}
+    - target: {fileID: 9142137241619889256, guid: 321c4fb31f05548049a2ed94382688fc, type: 3}
+      propertyPath: lines.Array.size
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 9142137241619889256, guid: 321c4fb31f05548049a2ed94382688fc, type: 3}
+      propertyPath: 'lines.Array.data[0]'
+      value: Waah! Mmm-Mark! Don't sneak up on me like that!
+      objectReference: {fileID: 0}
+    - target: {fileID: 9142137241619889256, guid: 321c4fb31f05548049a2ed94382688fc, type: 3}
+      propertyPath: 'lines.Array.data[1]'
+      value: Yyy-you really want me on the team?
+      objectReference: {fileID: 0}
+    - target: {fileID: 9142137241619889256, guid: 321c4fb31f05548049a2ed94382688fc, type: 3}
+      propertyPath: 'lines.Array.data[2]'
+      value: But the other teams look strong and scary...
+      objectReference: {fileID: 0}
+    - target: {fileID: 9142137241619889256, guid: 321c4fb31f05548049a2ed94382688fc, type: 3}
+      propertyPath: 'lines.Array.data[3]'
+      value: Bbb-but if you're in goal behind me, I can be brave.
+      objectReference: {fileID: 0}
+    - target: {fileID: 9142137241619889256, guid: 321c4fb31f05548049a2ed94382688fc, type: 3}
+      propertyPath: 'lines.Array.data[4]'
+      value: Lll-let me be your wall !
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -5070,3 +5189,4 @@ SceneRoots:
   - {fileID: 1866297399}
   - {fileID: 708646069}
   - {fileID: 1212605610}
+  - {fileID: 49947185}
