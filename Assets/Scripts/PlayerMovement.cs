@@ -5,9 +5,11 @@ public class PlayerMovement : MonoBehaviour
 {
     [SerializeField] private float speed = 5f;
     [SerializeField] private float turnSpeed = 10f;
+    [SerializeField] private float gravity = -20f;
 
     private CharacterController controller;
     private InputAction moveAction;
+    private float verticalVelocity = 0f;
 
     void Start()
     {
@@ -36,5 +38,16 @@ public class PlayerMovement : MonoBehaviour
             Quaternion target = Quaternion.LookRotation(direction);
             transform.rotation = Quaternion.Slerp(transform.rotation, target, turnSpeed * Time.deltaTime);
         }
+
+        // gravity
+        if (controller.isGrounded && verticalVelocity < 0f)
+        {
+            verticalVelocity = -2f;
+        }
+        verticalVelocity += gravity * Time.deltaTime;
+
+        Vector3 move = direction * speed;
+        move.y = verticalVelocity;
+        controller.Move(move * Time.deltaTime);
     }
 }
