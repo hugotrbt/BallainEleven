@@ -20,6 +20,7 @@ public class PlayerMovement : MonoBehaviour
     void Update()
     {
         if (DialogueManager.Instance != null && DialogueManager.Instance.IsOpen) return;
+        if (TeamManager.Instance != null && TeamManager.Instance.IsMenuOpen) return;
         Vector2 input = moveAction.ReadValue<Vector2>();
 
         // directions de la caméra, aplaties sur le sol

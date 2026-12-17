@@ -16,24 +16,29 @@
 | 1 | Map: ground, grass areas, pitch, goals, main school building, trees, benches, fountain | ✅ Done |
 | 2 | Player movement (Character Controller, camera-relative controls, gravity) | ✅ Done |
 | 3 | Camera following the player (Cinemachine, fixed angle) | ✅ Done |
-| 4 | Recruitable characters (NPCs) + "Press E to talk" when the player is close | ⏳ Next |
-| 5 | Dialogue + recruitment ("X joined the team!") | ⏳ |
-| 6 | Team counter on screen ("Team: 3 / 11") | ⏳ |
-| 7 | Team menu (Tab key) listing the recruited members | ⏳ |
+| 4 | Recruitable characters (NPCs) + "Press E to talk" when the player is close | ✅ Done |
+| 5 | DS-style dialogue box (name tab, typewriter effect, E to skip / next / close) + recruitment message | ✅ Done |
+| 6 | Team counter on screen ("0 / 4": 3 NPCs + Axel Blaze) | ✅ Done |
+| 7 | DS-style team menu (Tab key): 4 player cards, team level, player count, team title | ⏳ In progress |
+| 7b | Axel Blaze, the 4th member: hidden until the 3 other players are recruited, then appears and can be recruited | ⏳ |
 | 8 | Quit button always accessible (`Application.Quit()`) | ⏳ |
 
 🎯 **Milestone:** after step 8, make a Windows build and have it tested on a Windows PC. This is the version that can be handed in.
 
 ---
 
-## 🥈 Main bonus: recruiting Axel Blaze, the final member
+## 🥈 Main bonus: Axel Blaze's entrance and challenge
 
-1. **Hidden at the start:** Axel is not on the map. He appears only once all the other members are recruited.
+Axel is the 4th and last member of the team in every case (step 7b). The bonus is about making his recruitment special:
+
+1. **Hidden at the start:** Axel is not on the map. He appears only once the 3 other members are recruited (part of step 7b).
 2. **Entrance as a savior:** a small appearance animation (falling from the sky or growing, with particles). An Animator if time allows.
 3. **Challenge on the pitch:** the player must win a football challenge to recruit him.
    - **Version 1 (timed challenge):** score 3 goals in 1 minute by pushing a ball into the goal. Timer + goal counter on screen.
    - **Version 2 (1v1, only if time is left):** first to 3 goals against Axel, with a simple AI that runs to the ball and shoots toward the player's goal.
 4. **Win:** Axel joins the team and the team is complete.
+
+Without the challenge, Axel is simply recruited by talking to him, like the other players.
 
 Technical notes:
 - The ball is a sphere with a Rigidbody. A Character Controller does not push physics objects by itself: use `OnControllerColliderHit` to apply a force to the ball.

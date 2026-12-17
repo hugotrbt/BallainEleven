@@ -44,6 +44,19 @@ Bugs and problems met during development: what I saw, what I tested (including w
 
 - **Symptom:** found while reviewing `PlayerMovement.cs`: the player probably moves faster than the `speed` value set in the Inspector.
 - **Real cause:** when adding gravity, the new `controller.Move(move * Time.deltaTime)` was added at the end of `Update()`, but the old `controller.Move(direction * speed * Time.deltaTime)` line was kept. The horizontal movement is therefore applied twice every frame, so the real speed is about 2 × `speed`.
-- **Fix:** remove the first `controller.Move(...)` line and keep only the one that includes gravity.
+- **Fix:** removed the first `controller.Move(...)` line and kept only the one that includes gravity.
 - **Lesson:** when replacing a line of code, delete the old one. Reading the whole function again after a change helps catch this.
+- **Status:** ✅ fixed
+
+---
+
+## 2026-12-17 — Pressing Tab does nothing (team menu never opens)
+
+- **Symptom:** the team menu UI is built and wired, but pressing Tab in Play mode shows nothing. No error in the Console.
+- **Hypotheses:**
+  - ❌ A UI placement problem (menu off-screen, like the counter earlier with the zoomed Game view).
+- **Real cause:** while replacing the old list slot by the new card slots in `TeamManager.cs`, the `teamMenu` field, the `IsMenuOpen` property, the `using UnityEngine.InputSystem;` line and the whole `Update()` function (the part that reads the Tab key) were lost. Nothing in the code was listening to Tab anymore, so no error could appear.
+- **Second finding:** the scene still had `Team Size = 5` in the Inspector even though the script default is 4. A value set in the Inspector overrides the default value written in the script.
+- **Fix:** restored the missing field, property and `Update()` function, wired `TeamMenu` in the Inspector, and set Team Size to 4 in the Inspector.
+- **Lesson:** "nothing happens and no error" often means the code that should react is simply not there. Also, after changing a default value in a script, check the Inspector: the old value is kept.
 - **Status:** 🔧 to fix

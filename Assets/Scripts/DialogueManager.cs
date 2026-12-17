@@ -12,6 +12,7 @@ public class DialogueManager : MonoBehaviour
     [SerializeField] private TMP_Text nameText;
     [SerializeField] private TMP_Text dialogueText;
     [SerializeField] private float lettersPerSecond = 40f;
+    [SerializeField] private GameObject nameTab;
 
     public bool IsOpen { get; private set; }
 
@@ -39,6 +40,7 @@ public class DialogueManager : MonoBehaviour
         onEnd = onDialogueEnd;
         currentLine = 0;
         nameText.text = speaker;
+        nameTab.SetActive(speaker != "");
         dialoguePanel.SetActive(true);
         IsOpen = true;
         openedFrame = Time.frameCount;
@@ -55,7 +57,7 @@ public class DialogueManager : MonoBehaviour
         {
             // 1er appui : afficher toute la réplique d'un coup
             StopAllCoroutines();
-            dialogueText.maxVisibleCharacters = lines[currentLine].Length;
+            dialogueText.maxVisibleCharacters = dialogueText.textInfo.characterCount;
             isTyping = false;
         }
         else
@@ -76,9 +78,11 @@ public class DialogueManager : MonoBehaviour
     {
         isTyping = true;
         dialogueText.text = lines[currentLine];
+        dialogueText.ForceMeshUpdate();                          // TMP analyse le texte
+        int totalLetters = dialogueText.textInfo.characterCount; // vraies lettres visibles
         dialogueText.maxVisibleCharacters = 0;
 
-        for (int i = 1; i <= lines[currentLine].Length; i++)
+        for (int i = 1; i <= totalLetters; i++)
         {
             dialogueText.maxVisibleCharacters = i;
             yield return new WaitForSeconds(1f / lettersPerSecond);

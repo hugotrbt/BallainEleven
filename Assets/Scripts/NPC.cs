@@ -48,5 +48,10 @@ public class NPC : MonoBehaviour
     {
         recruited = true;
         TeamManager.Instance.AddMember(npcName);
+        DialogueManager.Instance.StartDialogue(
+            "",
+            new string[] { $"<color=#E8B730>{npcName}</color> has joined the team!" },
+            null
+        );
     }
 }
