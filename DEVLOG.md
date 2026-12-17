@@ -37,3 +37,13 @@ Bugs and problems met during development: what I saw, what I tested (including w
 - **Fix:** added gravity to `PlayerMovement` (a vertical velocity that grows downward each frame with `gravity * Time.deltaTime`, reset to a small negative value when `isGrounded`) and lowered the Character Controller's Step Offset from 0.3 to 0.1.
 - **Lesson:** a Character Controller does not apply gravity by itself (unlike a Rigidbody). Any vertical movement has to be handled in the script.
 - **Status:** ✅ fixed
+
+---
+
+## 2026-12-17 — Player moves twice per frame (double speed)
+
+- **Symptom:** found while reviewing `PlayerMovement.cs`: the player probably moves faster than the `speed` value set in the Inspector.
+- **Real cause:** when adding gravity, the new `controller.Move(move * Time.deltaTime)` was added at the end of `Update()`, but the old `controller.Move(direction * speed * Time.deltaTime)` line was kept. The horizontal movement is therefore applied twice every frame, so the real speed is about 2 × `speed`.
+- **Fix:** remove the first `controller.Move(...)` line and keep only the one that includes gravity.
+- **Lesson:** when replacing a line of code, delete the old one. Reading the whole function again after a change helps catch this.
+- **Status:** 🔧 to fix

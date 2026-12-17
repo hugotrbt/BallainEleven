@@ -19,6 +19,7 @@ public class PlayerMovement : MonoBehaviour
 
     void Update()
     {
+        if (DialogueManager.Instance != null && DialogueManager.Instance.IsOpen) return;
         Vector2 input = moveAction.ReadValue<Vector2>();
 
         // directions de la caméra, aplaties sur le sol
@@ -30,8 +31,6 @@ public class PlayerMovement : MonoBehaviour
         camRight.Normalize();
 
         Vector3 direction = camRight * input.x + camForward * input.y;
-
-        controller.Move(direction * speed * Time.deltaTime);
 
         if (direction != Vector3.zero)
         {
