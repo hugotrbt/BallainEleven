@@ -33,5 +33,7 @@ Bugs and problems met during development: what I saw, what I tested (including w
 - **Hypotheses:**
   - The Character Controller's **Step Offset** (0.3 by default) lets it climb small obstacles automatically, like a staircase step, and it also slides up along the edge of the collider.
   - My movement script sets the vertical movement to 0 and applies **no gravity**. So once the player has been pushed up, nothing brings him back down.
-- **Fix (in progress):** add gravity to `PlayerMovement` (vertical velocity that increases downward each frame, reset when grounded) and lower the Step Offset.
-- **Status:** 🔧 in progress
+- **Real cause:** both hypotheses were right and combined: the Step Offset pushed the player up onto the bench, and with no gravity in the script he never came back down.
+- **Fix:** added gravity to `PlayerMovement` (a vertical velocity that grows downward each frame with `gravity * Time.deltaTime`, reset to a small negative value when `isGrounded`) and lowered the Character Controller's Step Offset from 0.3 to 0.1.
+- **Lesson:** a Character Controller does not apply gravity by itself (unlike a Rigidbody). Any vertical movement has to be handled in the script.
+- **Status:** ✅ fixed

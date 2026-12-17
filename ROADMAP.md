@@ -1,0 +1,76 @@
+# Roadmap
+
+**Deadline:** January 18, 2027 at 23:59 (−1 point per hour late)
+
+**To deliver:**
+- [ ] Windows build (the whole `Builds/` folder, not only the `.exe`)
+- [ ] Link to the public GitHub repository
+- [ ] Post-mortem (3 pages max) about one problem met during development (see `DEVLOG.md`)
+
+---
+
+## 🥇 Minimum version (must be finished first)
+
+| # | Step | Status |
+|---|---|---|
+| 1 | Map: ground, grass areas, pitch, goals, main school building, trees, benches, fountain | ✅ Done |
+| 2 | Player movement (Character Controller, camera-relative controls, gravity) | ✅ Done |
+| 3 | Camera following the player (Cinemachine, fixed angle) | ✅ Done |
+| 4 | Recruitable characters (NPCs) + "Press E to talk" when the player is close | ⏳ Next |
+| 5 | Dialogue + recruitment ("X joined the team!") | ⏳ |
+| 6 | Team counter on screen ("Team: 3 / 11") | ⏳ |
+| 7 | Team menu (Tab key) listing the recruited members | ⏳ |
+| 8 | Quit button always accessible (`Application.Quit()`) | ⏳ |
+
+🎯 **Milestone:** after step 8, make a Windows build and have it tested on a Windows PC. This is the version that can be handed in.
+
+---
+
+## 🥈 Main bonus: recruiting Axel Blaze, the final member
+
+1. **Hidden at the start:** Axel is not on the map. He appears only once all the other members are recruited.
+2. **Entrance as a savior:** a small appearance animation (falling from the sky or growing, with particles). An Animator if time allows.
+3. **Challenge on the pitch:** the player must win a football challenge to recruit him.
+   - **Version 1 (timed challenge):** score 3 goals in 1 minute by pushing a ball into the goal. Timer + goal counter on screen.
+   - **Version 2 (1v1, only if time is left):** first to 3 goals against Axel, with a simple AI that runs to the ball and shoots toward the player's goal.
+4. **Win:** Axel joins the team and the team is complete.
+
+Technical notes:
+- The ball is a sphere with a Rigidbody. A Character Controller does not push physics objects by itself: use `OnControllerColliderHit` to apply a force to the ball.
+- Goal detection: a trigger collider inside each goal (same idea as the NPC talk zone).
+- Timer: reuse the 10-second timer logic from Lab 3.
+
+---
+
+## 🥉 Other bonuses (if time allows)
+
+- [ ] Recruitment quiz: an NPC asks a football question and joins only if the answer is right (reuse the Lab 3 QuizManager)
+- [ ] Walking animations for the player and NPCs (Mixamo)
+- [ ] End screen when the team is complete
+- [ ] Music and sound effects
+- [ ] Title menu (Play / Quit)
+- [ ] School name sign above the gate
+
+---
+
+## 📅 Planning
+
+| Period | Goal |
+|---|---|
+| Dec 15–21 | Steps 1–4 |
+| Dec 22–28 | Steps 5–6 |
+| Dec 29 – Jan 4 | Steps 7–8 + Windows test build 🎯 |
+| Jan 5–11 | Bonus: Axel Blaze challenge (timed version first) |
+| Jan 12–18 | Testing, final build, README, post-mortem, delivery |
+
+---
+
+## ✅ Final checklist
+
+- [ ] Game tested from start to finish, no blocking bug
+- [ ] Quit button works in the build
+- [ ] Final Windows build made from the latest version
+- [ ] README: description, controls, screenshots, credits (Low Poly Park Pack by FastMesh, Hand Painted Nature Kit LITE)
+- [ ] All work committed with clear, atomic commit messages and pushed
+- [ ] Post-mortem written
+- [ ] Everything sent before January 18, 23:59
