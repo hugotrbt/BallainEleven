@@ -60,3 +60,22 @@ Bugs and problems met during development: what I saw, what I tested (including w
 - **Fix:** restored the missing field, property and `Update()` function, wired `TeamMenu` in the Inspector, and set Team Size to 4 in the Inspector.
 - **Lesson:** "nothing happens and no error" often means the code that should react is simply not there. Also, after changing a default value in a script, check the Inspector: the old value is kept.
 - **Status:** ✅ fixed
+
+---
+
+## 2026-12-18 — Axel's challenge: the dialogue reopens and the player is frozen
+
+- **Symptom:** when the challenge starts, Axel's dialogue text is still on screen and the player cannot move, so the shots cannot be stopped.
+- **Hypotheses:**
+  - ❌ The dialogue panel is not hidden when the dialogue ends. Wrong: `EndDialogue()` does hide it.
+  - ✅ The dialogue is not "still there": it is **reopened** in the same frame.
+- **Real cause:** the E press that closes Axel's last line also restarts his dialogue. In the same frame:
+  1. `DialogueManager.Update()` reads E, closes the dialogue (`IsOpen = false`) and calls `StartChallenge()`.
+  2. `NPC.Update()` (Axel) runs after it, also sees E "pressed this frame", sees `IsOpen == false`, and the player is still considered in range (the teleport just happened, the trigger exit is only detected at the next physics step). So it starts Axel's dialogue again.
+  3. With a dialogue open, `PlayerMovement` stops the player for the whole challenge.
+  - The other NPCs never had this bug because `Recruit()` sets `recruited = true` before their `Update()`, which blocks the restart. Axel is not recruited yet when the challenge starts.
+  - Unity does not guarantee the order in which the `Update()` of different scripts run, which makes this kind of bug appear only in some cases.
+- **Fix:** `DialogueManager` remembers the frame in which a dialogue was closed (`ClosedFrame`), and `NPC` ignores the E key in that frame.
+- **First fix attempt failed:** the bug was still there after the change. Reading `DialogueManager.cs` again showed why: the new `EndDialogue()` had been pasted *inside* the old `EndDialogue()`. C# allows a function to be declared inside another one (a "local function"), so it compiled without any error, but this inner function was never called: `ClosedFrame` was never set and the old behavior stayed exactly the same.
+- **Lesson:** one key press can be read by several scripts in the same frame. When a key both closes and opens something, make sure only one script reacts to it. And when a fix "does nothing", check that the new code is really the one that runs: code that compiles is not always code that is executed.
+- **Status:** 🔧 to fix

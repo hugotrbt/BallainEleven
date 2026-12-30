@@ -15,6 +15,7 @@ public class DialogueManager : MonoBehaviour
     [SerializeField] private GameObject nameTab;
 
     public bool IsOpen { get; private set; }
+    public int ClosedFrame { get; private set; } = -1;
 
     private string[] lines;
     private int currentLine;
@@ -94,6 +95,7 @@ public class DialogueManager : MonoBehaviour
     {
         dialoguePanel.SetActive(false);
         IsOpen = false;
-        onEnd?.Invoke();   // prévient le PNJ que c'est fini
+        ClosedFrame = Time.frameCount;   // on retient l'image où le dialogue s'est fermé
+        onEnd?.Invoke();                 // prévient le PNJ que c'est fini
     }
 }

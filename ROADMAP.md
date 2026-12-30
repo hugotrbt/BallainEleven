@@ -1,6 +1,6 @@
 # Roadmap
 
-**Deadline:** January 18, 2027 at 23:59 (−1 point per hour late)
+**Deadline:** January 8, 2027 at 23:59 (−1 point per hour late)
 
 **To deliver:**
 - [ ] Windows build (the whole `Builds/` folder, not only the `.exe`)
@@ -67,11 +67,12 @@ Technical notes:
 
 | Period | Goal |
 |---|---|
-| Dec 15–21 | Steps 1–4 |
-| Dec 22–28 | Steps 5–6 |
-| Dec 29 – Jan 4 | Steps 7–8 + Windows test build 🎯 |
-| Jan 5–11 | Bonus: Axel Blaze challenge (timed version first) |
-| Jan 12–18 | Testing, final build, README, post-mortem, delivery |
+| Dec 15–29 | ✅ Minimum version (steps 1–8) + Axel's entrance cutscene + first version of the challenge |
+| Dec 30–31 | 🛟 Safety Windows build + README, then **goalkeeper challenge v2** (first-person view, gloves following the mouse, varied shots, special final shot, save/goal feedback) |
+| Jan 1–2 | 🧍 Characters (free CC0 assets, original football kit) + Animator (idle / walk) |
+| Jan 3–4 | 🏫 Main school building (clock tower, entrance, windows, own emblem), then left building and map dressing if time allows |
+| Jan 5–6 | ✨ Polish and remaining bonuses (cut first if late) |
+| Jan 7–8 | 🧪 Final tests, final Windows build, post-mortem, delivery before Jan 8, 23:59 |
 
 ---
 
@@ -83,4 +84,4 @@ Technical notes:
 - [ ] README: description, controls, screenshots, credits (Low Poly Park Pack by FastMesh, Hand Painted Nature Kit LITE)
 - [ ] All work committed with clear, atomic commit messages and pushed
 - [ ] Post-mortem written
-- [ ] Everything sent before January 18, 23:59
+- [ ] Everything sent before January 8, 23:59

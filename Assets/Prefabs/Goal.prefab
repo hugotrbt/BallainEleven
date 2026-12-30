@@ -47,6 +47,7 @@ GameObject:
   - component: {fileID: 379922878649422981}
   - component: {fileID: 7867959416088462669}
   - component: {fileID: 4342821825534026497}
+  - component: {fileID: 1286862918087111366}
   m_Layer: 0
   m_Name: Net (1)
   m_TagString: Untagged
@@ -141,12 +142,24 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &1286862918087111366
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4703506645885520782}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9d7a7db5465924628b5d2de670e2230a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GoalTrigger
 --- !u!1 &5091491511259969808
 GameObject:
   m_ObjectHideFlags: 0
