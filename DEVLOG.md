@@ -78,4 +78,14 @@ Bugs and problems met during development: what I saw, what I tested (including w
 - **Fix:** `DialogueManager` remembers the frame in which a dialogue was closed (`ClosedFrame`), and `NPC` ignores the E key in that frame.
 - **First fix attempt failed:** the bug was still there after the change. Reading `DialogueManager.cs` again showed why: the new `EndDialogue()` had been pasted *inside* the old `EndDialogue()`. C# allows a function to be declared inside another one (a "local function"), so it compiled without any error, but this inner function was never called: `ClosedFrame` was never set and the old behavior stayed exactly the same.
 - **Lesson:** one key press can be read by several scripts in the same frame. When a key both closes and opens something, make sure only one script reacts to it. And when a fix "does nothing", check that the new code is really the one that runs: code that compiles is not always code that is executed.
+- **Status:** ✅ fixed
+
+---
+
+## 2026-12-30 — Windows build fails: "The type or namespace name 'SceneView' could not be found"
+
+- **Symptom:** the game runs fine in the editor, but the Windows build fails with `error CS0246` in `Assets/FastMesh/Scripts/SceneViewText.cs`, followed by "Error building Player because scripts had compiler errors".
+- **Real cause:** this script comes from the Low Poly Park Pack (FastMesh). It only draws an advertising banner in the Scene view and uses `UnityEditor` (`SceneView`, `Handles`), which only exists inside the Unity editor. In the editor everything compiles, but a build does not include `UnityEditor`, so the script cannot compile there. It is not inside an `Editor` folder and has no `#if UNITY_EDITOR` guard.
+- **Fix:** deleted `SceneViewText.cs` (from Unity, so its `.meta` is deleted too). It is not needed by the game: the models of the pack do not use it.
+- **Lesson:** code that works in the editor can still break the build. Third-party assets can contain editor-only code. Making a test build early (and not only on the last day) catches this kind of problem in time.
 - **Status:** 🔧 to fix
