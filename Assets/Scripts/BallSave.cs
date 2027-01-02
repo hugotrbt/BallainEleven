@@ -6,6 +6,7 @@ public class BallSave : MonoBehaviour
     {
         if (collision.collider.CompareTag("Glove") && AxelChallenge.Instance != null)
         {
+            GetComponent<BallFlight>().Acceleration = Physics.gravity;   // la balle retombe
             AxelChallenge.Instance.OnSave();
         }
     }
