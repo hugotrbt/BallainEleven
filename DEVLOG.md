@@ -88,4 +88,4 @@ Bugs and problems met during development: what I saw, what I tested (including w
 - **Real cause:** this script comes from the Low Poly Park Pack (FastMesh). It only draws an advertising banner in the Scene view and uses `UnityEditor` (`SceneView`, `Handles`), which only exists inside the Unity editor. In the editor everything compiles, but a build does not include `UnityEditor`, so the script cannot compile there. It is not inside an `Editor` folder and has no `#if UNITY_EDITOR` guard.
 - **Fix:** deleted `SceneViewText.cs` (from Unity, so its `.meta` is deleted too). It is not needed by the game: the models of the pack do not use it.
 - **Lesson:** code that works in the editor can still break the build. Third-party assets can contain editor-only code. Making a test build early (and not only on the last day) catches this kind of problem in time.
-- **Status:** 🔧 to fix
+- **Status:** ✅ fixed (Windows build succeeded, version 1.0 saved and tagged `v1.0-minimum`)

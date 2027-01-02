@@ -69,6 +69,8 @@ public class NPC : MonoBehaviour
 
     void StartChallenge()
     {
+        playerInRange = false;
+        talkPrompt.SetActive(false);
         AxelChallenge.Instance.StartChallenge(OnChallengeWon, OnChallengeLost);
     }
 
