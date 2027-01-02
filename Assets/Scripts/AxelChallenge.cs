@@ -21,6 +21,7 @@ public class AxelChallenge : MonoBehaviour
     [SerializeField] private TMP_Text scoreText;
     [SerializeField] private GameObject keeperCam;
     [SerializeField] private GameObject gloves;
+    [SerializeField] private Renderer targetNetRenderer;   // l'affichage du filet de la cage
 
     [Header("Feedback")]
     [SerializeField] private TMP_Text feedbackText;
@@ -106,6 +107,7 @@ public class AxelChallenge : MonoBehaviour
 
         // passage en vue gardien
         keeperCam.SetActive(true);
+        targetNetRenderer.enabled = false;   // filet invisible, mais toujours détecteur de but
         player.gameObject.SetActive(false);
         yield return new WaitForSeconds(cameraBlendTime);
         gloves.SetActive(true);
@@ -210,6 +212,7 @@ public class AxelChallenge : MonoBehaviour
         axel.SetPositionAndRotation(axelStartPos, axelStartRot);
         TeleportPlayer(keeperSpot);
         player.gameObject.SetActive(true);
+        targetNetRenderer.enabled = true;
         keeperCam.SetActive(false);
         yield return new WaitForSeconds(cameraBlendTime);
 

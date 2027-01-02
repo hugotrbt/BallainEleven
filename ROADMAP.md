@@ -49,10 +49,10 @@ Technical notes:
 
 ## 🥉 Other bonuses (ideas, in suggested order)
 
-- [ ] **Windows build of the minimum version, tested on a Windows PC** (do this first, before any bonus)
+- [x] **Windows build of the minimum version** (v1.0, tagged `v1.0-minimum`)
 - [ ] **README**: game description, controls, screenshots, credits
-- [ ] **Axel's entrance, polished:** particle effect when he lands + a camera that moves smoothly to the center of the pitch during the message "Someone has just appeared on the pitch...", then goes back to the player camera (second Cinemachine camera with a higher priority, blended automatically)
-- [ ] **Axel's challenge with a ball** (see main bonus above). Since Mark is a goalkeeper, the "save 3 shots" version is also possible: Axel shoots the ball toward the goal and Mark must block it
+- [x] **Axel's entrance, polished:** particle effect when he lands + a camera that moves smoothly to the center of the pitch during the message "Someone has just appeared on the pitch...", then goes back to the player camera (second Cinemachine camera with a higher priority, blended automatically)
+- [x] **Axel's goalkeeper challenge v2:** first-person keeper view (camera behind the goal, net hidden), gloves following the mouse, Axel's run-up, 4 shot types (straight, curve, lob, power) + special final shot on match point, SAVE / GOAL / MISSED feedback, slow motion on saves, camera shake on goals
 - [ ] **School building styling:** lightning emblem, entrance, windows, more details
 - [ ] **Characters styling:** free asset characters (e.g. Mixamo or Quaternius) or handmade low-poly characters built from primitives
 - [ ] **More map dressing**
@@ -68,7 +68,7 @@ Technical notes:
 | Period | Goal |
 |---|---|
 | Dec 15–29 | ✅ Minimum version (steps 1–8) + Axel's entrance cutscene + first version of the challenge |
-| Dec 30–31 | 🛟 Safety Windows build + README, then **goalkeeper challenge v2** (first-person view, gloves following the mouse, varied shots, special final shot, save/goal feedback) |
+| Dec 30 – Jan 2 | ✅ Safety Windows build, then **goalkeeper challenge v2** (first-person view, gloves following the mouse, varied shots, special final shot, save/goal feedback) |
 | Jan 1–2 | 🧍 Characters (free CC0 assets, original football kit) + Animator (idle / walk) |
 | Jan 3–4 | 🏫 Main school building (clock tower, entrance, windows, own emblem), then left building and map dressing if time allows |
 | Jan 5–6 | ✨ Polish and remaining bonuses (cut first if late) |

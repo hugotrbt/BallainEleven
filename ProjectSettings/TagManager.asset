@@ -5,6 +5,7 @@ TagManager:
   serializedVersion: 3
   tags:
   - Ball
+  - Glove
   layers:
   - Default
   - TransparentFX
