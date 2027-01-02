@@ -89,3 +89,16 @@ Bugs and problems met during development: what I saw, what I tested (including w
 - **Fix:** deleted `SceneViewText.cs` (from Unity, so its `.meta` is deleted too). It is not needed by the game: the models of the pack do not use it.
 - **Lesson:** code that works in the editor can still break the build. Third-party assets can contain editor-only code. Making a test build early (and not only on the last day) catches this kind of problem in time.
 - **Status:** ✅ fixed (Windows build succeeded, version 1.0 saved and tagged `v1.0-minimum`)
+
+---
+
+## 2027-01-02 — Goalkeeper challenge: the ball appears at random places
+
+- **Symptom:** during the challenge, the ball is not always placed on the shot spot before Axel shoots. Sometimes it stays next to the goal after a save, sometimes it appears on the right side of the pitch. Axel runs and shoots, but the ball flies from the wrong place (or off screen), so the player cannot know where the shot goes.
+- **Hypotheses:**
+  - ❌ The ball is only hard to see (too small, white on light sand, too fast). It did not explain why it was seen in the wrong places in the Scene view.
+  - ✅ The ball is not really moved back to the shot spot.
+- **Real cause:** the ball's Rigidbody uses **interpolation**. With interpolation, Unity draws the ball between its last physics positions. The script only changed `ball.transform.position`: the physics body (`Rigidbody.position`) kept its old position, and the interpolation put the ball back where the physics thought it was (where the previous shot ended). The result depended on timing, so it looked random.
+- **Fix:** move the ball while it is still deactivated, then also set `Rigidbody.position` after activating it, reset its velocities and custom acceleration, and clear its trail.
+- **Lesson:** a Rigidbody must be moved through the Rigidbody (`position` / `MovePosition`), not only through its Transform, especially with interpolation on.
+- **Status:** ✅ fixed

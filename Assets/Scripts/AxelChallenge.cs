@@ -1,9 +1,10 @@
 using System;
 using System.Collections;
 using UnityEngine;
+using Unity.Cinemachine;
 using TMPro;
 
-public enum ShotType { Straight, Curve, Lob, Power }
+public enum ShotType { Straight, Curve, Lob, Power, Special }
 
 public class AxelChallenge : MonoBehaviour
 {
@@ -21,6 +22,13 @@ public class AxelChallenge : MonoBehaviour
     [SerializeField] private GameObject keeperCam;
     [SerializeField] private GameObject gloves;
 
+    [Header("Feedback")]
+    [SerializeField] private TMP_Text feedbackText;
+    [SerializeField] private ParticleSystem ballFireFX;
+    [SerializeField] private CinemachineImpulseSource impulseSource;
+    [SerializeField] private float slowMoScale = 0.3f;
+    [SerializeField] private float slowMoDuration = 0.4f;
+
     [Header("Rules")]
     [SerializeField] private int pointsToWin = 3;
     [SerializeField] private float timeBeforeShot = 1f;
@@ -33,12 +41,17 @@ public class AxelChallenge : MonoBehaviour
 
     [Header("Shots")]
     [SerializeField] private float shotSpeed = 9f;
-    [SerializeField] private float speedIncreasePerShot = 0.05f;   // +5 % à chaque tir
+    [SerializeField] private float speedIncreasePerShot = 0.05f;
     [SerializeField] private float goalHalfWidth = 1.3f;
     [SerializeField] private float goalHeight = 1.7f;
     [SerializeField] private float powerMultiplier = 1.6f;
-    [SerializeField] private float curveBend = 1.2f;               // écart max de la courbe, en mètres
+    [SerializeField] private float curveBend = 1.2f;
     [SerializeField] private float lobFlightTime = 1.3f;
+
+    [Header("Special shot")]
+    [SerializeField] private float specialMultiplier = 1.8f;
+    [SerializeField] private float specialCurveBend = 0.6f;
+    [SerializeField] private float specialChargeTime = 1f;
 
     public bool IsRunning { get; private set; }
 
@@ -48,6 +61,8 @@ public class AxelChallenge : MonoBehaviour
     private bool saved;
     private Action onWin;
     private Action onLose;
+    private float defaultFixedDeltaTime;
+    private Coroutine feedbackRoutine;
 
     void Awake()
     {
@@ -56,7 +71,9 @@ public class AxelChallenge : MonoBehaviour
 
     void Start()
     {
+        defaultFixedDeltaTime = Time.fixedDeltaTime;
         scoreText.gameObject.SetActive(false);
+        feedbackText.gameObject.SetActive(false);
         ball.gameObject.SetActive(false);
         gloves.SetActive(false);
     }
@@ -99,16 +116,23 @@ public class AxelChallenge : MonoBehaviour
         while (saves < pointsToWin && goals < pointsToWin)
         {
             shotNumber++;
+            ShotType type = PickShotType(shotNumber);
 
-            // 1. poser la balle
-            ball.gameObject.SetActive(true);
-            ballFlight.Acceleration = Vector3.zero;
+            // 1. poser la balle (on la déplace pendant qu'elle est encore désactivée)
             ball.transform.position = shotSpot.position;
+            ball.gameObject.SetActive(true);
+            ball.position = shotSpot.position;
             ball.linearVelocity = Vector3.zero;
             ball.angularVelocity = Vector3.zero;
+            ballFlight.Acceleration = Vector3.zero;
+            if (ball.TryGetComponent(out TrailRenderer trail))
+            {
+                trail.Clear();
+            }
+            ballFireFX.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
 
             // 2. Axel recule, puis prend son élan
-            Vector3 away = shotSpot.position - targetGoal.position;   // direction « dos à la cage »
+            Vector3 away = shotSpot.position - targetGoal.position;
             away.y = 0f;
             away.Normalize();
             Vector3 runStart = shotSpot.position + away * runDistance;
@@ -117,8 +141,16 @@ public class AxelChallenge : MonoBehaviour
             runEnd.y = axelStartPos.y;
 
             axel.position = runStart;
-            axel.rotation = Quaternion.LookRotation(-away);             // il regarde la cage
+            axel.rotation = Quaternion.LookRotation(-away);
             yield return new WaitForSeconds(timeBeforeShot);
+
+            // tir spécial : annonce + la balle prend feu
+            if (type == ShotType.Special)
+            {
+                ShowFeedback("SPECIAL SHOT!", new Color(1f, 0.55f, 0.1f));
+                ballFireFX.Play();
+                yield return new WaitForSeconds(specialChargeTime);
+            }
 
             float t = 0f;
             while (t < 1f)
@@ -131,9 +163,9 @@ public class AxelChallenge : MonoBehaviour
             // 3. le tir
             goalScored = false;
             saved = false;
-            Shoot(PickShotType(shotNumber), shotNumber);
+            Shoot(type, shotNumber);
 
-            // 4. attendre : but, arrêt, ou fin du temps (= tir raté, compté comme arrêt)
+            // 4. attendre : but, arrêt, ou fin du temps
             float timer = 0f;
             while (timer < shotDuration && !goalScored && !saved)
             {
@@ -141,16 +173,39 @@ public class AxelChallenge : MonoBehaviour
                 yield return null;
             }
 
-            if (goalScored) goals++;
-            else saves++;
+            // 5. résultat + retour visuel
+            if (goalScored)
+            {
+                goals++;
+                ShowFeedback("GOAL!", new Color(0.9f, 0.2f, 0.2f));
+                if (impulseSource != null) impulseSource.GenerateImpulse();
+            }
+            else if (saved)
+            {
+                saves++;
+                ShowFeedback("SAVE!", new Color(0.3f, 0.9f, 0.4f));
+                StartCoroutine(SlowMotion());
+            }
+            else
+            {
+                saves++;
+                ShowFeedback("MISSED!", Color.white);
+            }
             UpdateScore();
 
-            yield return new WaitForSeconds(0.7f);   // on laisse voir la balle retomber
+            yield return new WaitForSeconds(0.7f);
+            ballFireFX.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
             ball.gameObject.SetActive(false);
         }
 
+        // on laisse le dernier message s'afficher
+        yield return new WaitForSecondsRealtime(1f);
+
         // retour à la vue normale
+        Time.timeScale = 1f;
+        Time.fixedDeltaTime = defaultFixedDeltaTime;
         scoreText.gameObject.SetActive(false);
+        feedbackText.gameObject.SetActive(false);
         gloves.SetActive(false);
         axel.SetPositionAndRotation(axelStartPos, axelStartRot);
         TeleportPlayer(keeperSpot);
@@ -166,9 +221,10 @@ public class AxelChallenge : MonoBehaviour
 
     ShotType PickShotType(int shotNumber)
     {
+        if (saves == pointsToWin - 1) return ShotType.Special;   // balle de match pour Mark
         if (shotNumber == 1) return ShotType.Straight;
         if (shotNumber == 2) return ShotType.Curve;
-        return (ShotType)UnityEngine.Random.Range(0, 4);   // au hasard parmi les 4
+        return (ShotType)UnityEngine.Random.Range(0, 4);          // Straight, Curve, Lob ou Power
     }
 
     void Shoot(ShotType type, int shotNumber)
@@ -176,17 +232,23 @@ public class AxelChallenge : MonoBehaviour
         float speed = shotSpeed * (1f + speedIncreasePerShot * (shotNumber - 1));
         float x = UnityEngine.Random.Range(-goalHalfWidth, goalHalfWidth);
         float y = UnityEngine.Random.Range(0.3f, goalHeight);
+        float sideSign = UnityEngine.Random.value < 0.5f ? -1f : 1f;
 
         if (type == ShotType.Power)
         {
             speed *= powerMultiplier;
-            float side = UnityEngine.Random.value < 0.5f ? -1f : 1f;
-            x = side * UnityEngine.Random.Range(0.8f, goalHalfWidth);   // dans un coin
-            y = UnityEngine.Random.Range(0.3f, 0.8f);                   // à ras de terre
+            x = sideSign * UnityEngine.Random.Range(0.8f, goalHalfWidth);
+            y = UnityEngine.Random.Range(0.3f, 0.8f);
         }
         else if (type == ShotType.Lob)
         {
-            y = UnityEngine.Random.Range(1.3f, goalHeight);             // sous la barre
+            y = UnityEngine.Random.Range(1.3f, goalHeight);
+        }
+        else if (type == ShotType.Special)
+        {
+            speed *= specialMultiplier;
+            x = sideSign * UnityEngine.Random.Range(0.8f, goalHalfWidth);   // dans un coin
+            y = UnityEngine.Random.Range(0.4f, 1.6f);
         }
 
         Vector3 start = ball.position;
@@ -203,16 +265,53 @@ public class AxelChallenge : MonoBehaviour
         else
         {
             flightTime = Vector3.Distance(start, target) / speed;
-            if (type == ShotType.Curve)
+            float bend = 0f;
+            if (type == ShotType.Curve) bend = curveBend;
+            if (type == ShotType.Special) bend = specialCurveBend;
+            if (bend > 0f)
             {
-                float side = UnityEngine.Random.value < 0.5f ? -1f : 1f;
-                acceleration = targetGoal.right * side * (8f * curveBend / (flightTime * flightTime));
+                float curveSide = UnityEngine.Random.value < 0.5f ? -1f : 1f;
+                acceleration = targetGoal.right * curveSide * (8f * bend / (flightTime * flightTime));
             }
         }
 
-        // v0 = (cible - départ) / T - ½ a T  →  la balle arrive pile sur la cible
         ballFlight.Acceleration = acceleration;
         ball.linearVelocity = (target - start) / flightTime - 0.5f * acceleration * flightTime;
+    }
+
+    void ShowFeedback(string message, Color color)
+    {
+        if (feedbackRoutine != null) StopCoroutine(feedbackRoutine);
+        feedbackRoutine = StartCoroutine(FeedbackRoutine(message, color));
+    }
+
+    IEnumerator FeedbackRoutine(string message, Color color)
+    {
+        feedbackText.text = message;
+        feedbackText.color = color;
+        feedbackText.gameObject.SetActive(true);
+
+        // petit effet « pop » : le texte grossit vite, puis revient à sa taille
+        float t = 0f;
+        while (t < 1f)
+        {
+            t += Time.unscaledDeltaTime / 0.2f;
+            feedbackText.transform.localScale = Vector3.one * Mathf.Lerp(0.3f, 1.2f, t);
+            yield return null;
+        }
+        feedbackText.transform.localScale = Vector3.one;
+
+        yield return new WaitForSecondsRealtime(0.8f);
+        feedbackText.gameObject.SetActive(false);
+    }
+
+    IEnumerator SlowMotion()
+    {
+        Time.timeScale = slowMoScale;
+        Time.fixedDeltaTime = defaultFixedDeltaTime * slowMoScale;   // physique fluide au ralenti
+        yield return new WaitForSecondsRealtime(slowMoDuration);
+        Time.timeScale = 1f;
+        Time.fixedDeltaTime = defaultFixedDeltaTime;
     }
 
     void UpdateScore()
